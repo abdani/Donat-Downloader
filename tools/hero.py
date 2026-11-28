@@ -81,8 +81,10 @@ def hero():
            font=tag, fill=(222, 214, 232), anchor="mm")
     chips(c, ["Copy → tray card → download", "Up to 4K · MP3 · FLAC", "Torrents & galleries", "Browser extension",
               "One exe, nothing to install"], 254)
-    place(c, shot("downloads.png", 0.8), W - round(1122 * 0.8) - 60, 340, opacity=150)
-    place(c, shot("dashboard.png", 0.94), 60, 430, blur=34, drop=26, opacity=200)
+    back = shot("dashboard.png", 0.8)  # history of every file type, behind
+    place(c, back, W - back.width - 60, 340, opacity=150)
+    front = shot("downloads.png", 0.94)  # in front: video, audio, file, torrent, gallery and a scheduled one at once
+    place(c, front, 60, 430, blur=34, drop=26, opacity=200)
     card = shot("clipboard-card.png", 1.0, crop=(20, 20, 461, 206), r=9)
     place(c, card, W - card.width - 70, H - card.height - 60, blur=26, drop=18, opacity=210)
     out = os.path.join(IMG, "hero.png")

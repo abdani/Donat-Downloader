@@ -24,7 +24,7 @@
   single exe, nothing else to install
 </p>
 
-![Donat Downloader: dashboard, downloads and the tray card after copying a link](docs/images/hero.png?v=2)
+![Donat Downloader: dashboard, downloads and the tray card after copying a link](docs/images/hero.png?v=3)
 
 ## Features
 
@@ -53,20 +53,17 @@
 
 ## Screenshots
 
-| Format panel and downloads | Copied a link? |
+| Video, music, files, torrents and galleries in one queue | Copied a link? |
 | --- | --- |
-| ![Downloads](docs/images/downloads.png) | ![Clipboard card](docs/images/clipboard-card.png) |
+| ![Downloads: a video, an MP3, a zip, a torrent, an image gallery, a PDF and a scheduled exe](docs/images/downloads.png?v=2) | ![Clipboard card](docs/images/clipboard-card.png?v=2) |
 
-| Right-click menu | Settings |
+| History, filtered by file type | Right-click menu |
 | --- | --- |
-| ![Context menu](docs/images/context-menu.png) | ![Settings](docs/images/settings.png) |
+| ![Dashboard with the file-type filter open](docs/images/categories.png) | ![Context menu](docs/images/context-menu.png?v=2) |
 
-<details>
-<summary>Light theme</summary>
-
-![Dashboard, light theme](docs/images/dashboard-light.png)
-
-</details>
+| Settings | Light theme |
+| --- | --- |
+| ![Settings](docs/images/settings.png?v=2) | ![Dashboard, light theme](docs/images/dashboard-light.png?v=2) |
 
 ## Usage
 
@@ -97,6 +94,7 @@ python -m venv .venv
 .\.venv\Scripts\python donat_downloader.pyw          # run from source
 .\.venv\Scripts\python donat_downloader.pyw --test   # self-test
 .\build.ps1                                          # -> dist\Donat Downloader.exe
+.\.venv\Scripts\python -I tools\screenshots.py       # app screenshots with demo data -> docs\images
 .\.venv\Scripts\python -I tools\hero.py              # README/homepage banner -> docs\images\hero.png
 ```
 
