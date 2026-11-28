@@ -13,12 +13,12 @@ function size(n) {
   return !n ? '' : n < 1 << 20 ? `${(n / 1024).toFixed(0)} KB` : `${(n / (1 << 20)).toFixed(1)} MB`;
 }
 
-function go(url, page) {  // to Donat's link box (it opens with the format/file panel)
-  chrome.runtime.sendMessage({open: url, page}, r => r && r.ok ? window.close() : status(false));
+function go(url, page, title) {  // to Donat's link box (it opens with the format/file panel)
+  chrome.runtime.sendMessage({open: url, page, title}, r => r && r.ok ? window.close() : status(false));
 }
 
 chrome.tabs.query({active: true, currentWindow: true}, ([tab]) => {
-  $('page').onclick = () => go(tab.url, tab.url);
+  $('page').onclick = () => go(tab.url, tab.url, tab.title);
   $('grab').onclick = () => chrome.runtime.sendMessage({grab: tab.id}, r => r && r.ok ? window.close() : status(false));
   chrome.runtime.sendMessage({media: tab.id}, list => {
     $('empty').hidden = list.length > 0;
@@ -29,7 +29,7 @@ chrome.tabs.query({active: true, currentWindow: true}, ([tab]) => {
       li.querySelector('.kind').textContent = t(m.kind);
       li.querySelector('.name').textContent = m.name;
       li.querySelector('.size').textContent = size(m.size);
-      li.onclick = () => go(m.url, tab.url);
+      li.onclick = () => go(m.url, tab.url, tab.title);
       $('list').appendChild(li);
     }
   });

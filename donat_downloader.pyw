@@ -834,6 +834,26 @@ def file_name(r):
     return (root or 'download')[:150] + ext
 
 
+def looks_random(root):
+    """A CDN's made-up name ('AQOXgk5RysvKpse…' from Instagram/Facebook, a hash, a UUID), not one a person picked
+    ('blender-4.2.3-windows-x64', 'SuperDownloaderSetup2024x64'): a long run of letters/digits that flips between
+    upper case, lower case and digits all the time."""
+    run = max(re.findall(r'[A-Za-z0-9]+', root) or [''], key=len)
+    flips = sum((a.isdigit(), a.isupper()) != (b.isdigit(), b.isupper()) for a, b in zip(run, run[1:]))
+    return len(run) >= 20 and flips / len(run) >= .35 or bool(re.fullmatch(r'[0-9a-fA-F-]{24,}', root))
+
+
+def page_name(name, title='', referer=''):
+    """A gibberish file name -> the page it came from + when ('Stories • Instagram 2026-11-29 00.13.44.mp4');
+    any other name stays. title: the browser tab's (sent by the extension), else the page's site."""
+    root, ext = os.path.splitext(name)
+    label = re.sub(r'\s+', ' ', re.sub(r'[<>:"/\\|?*\x00-\x1f]', ' ', title or '')).strip(' .') or \
+        (urllib.parse.urlparse(referer or '').hostname or '').removeprefix('www.')
+    if not label or not looks_random(root):
+        return name
+    return f'{label[:100].strip()} {datetime.now():%Y-%m-%d %H.%M.%S}{ext}'
+
+
 def probe(url, headers=None):
     """(final url, name, size, ranged, version) of a downloadable file; None for a web page or stream playlist (yt-dlp's
     job). size 0 = unknown; ranged = the server sends pieces (-> split across connections, pause/resume); version =
@@ -1346,6 +1366,7 @@ class App:
         self.ctxw, self.icons = None, {}  # open context menu, menu icons
         self.p_count, self.p_file = 0, None  # link box: playlist/channel items (0 = single video); probe() of a file
         self.link_headers = {}  # url -> Cookie/Referer/User-Agent the extension sent along (files and plain pages)
+        self.link_titles = {}  # url -> title of the browser tab it came from (names CDN files with gibberish names)
         self.p_tor = self.p_gal = None  # link box: a torrent's (data, files, choices) / an image gallery's (site, count)
         self.sched_due, self.was_pending, self.grabw = None, False, None  # queue start time; "all done" edge; grabber
         self.upd_job, self.upd_ready, self.upd_base = None, False, ''  # yt-dlp update: running job, restart pending
@@ -1564,6 +1585,8 @@ class App:
             return {'ok': True}
         if path != '/add' or not isinstance(url, str) or not (re.match(r'https?://\S+$', url) or MAGNET.fullmatch(url)):
             return {'ok': False}
+        title = msg.get('title')  # the tab's title: names a file whose own name is gibberish (CDN media)
+        title = re.sub(r'[\x00-\x1f]', ' ', title)[:200].strip() if isinstance(title, str) else ''
         if msg.get('mode') == 'download' and not url.startswith('magnet:'):
             try:
                 f = probe(url, headers)
@@ -1572,16 +1595,17 @@ class App:
             if not f:
                 return {'ok': False}
             # a .torrent opens in the link box: content or the plain file, which files, seeding
-            self.ui(self.open_link if f[1].lower().endswith('.torrent') else self.take_download, url, headers)
+            self.ui(self.open_link if f[1].lower().endswith('.torrent') else self.take_download, url, headers, title)
         else:
-            self.ui(self.open_link, url, headers)
+            self.ui(self.open_link, url, headers, title)
         return {'ok': True}
 
-    def take_download(self, url, headers):
-        self.enqueue(url, dict(self.opts(), file=True, headers=headers))
+    def take_download(self, url, headers, title=''):
+        self.enqueue(url, dict(self.opts(), file=True, headers=headers, page_title=title))
 
-    def open_link(self, url, headers):  # from the extension: like a copied link -> link box + its panel
+    def open_link(self, url, headers, title=''):  # from the extension: like a copied link -> link box + its panel
         self.link_headers[url] = None if is_youtube(url) else headers
+        self.link_titles[url] = title
         self.loaded = None  # the same link again (e.g. it failed when copied, without a login): load it anew, now signed in
         self.prefill(url)
 
@@ -2384,6 +2408,7 @@ class App:
             threading.Thread(target=meta, daemon=True).start()
 
         headers = self.link_headers.get(url)  # (sent along by the browser extension)
+        page_title = self.link_titles.get(url, '')
         o = {**self.opts(), 'headers': headers}  # Tk vars: UI thread
         opts = {**ydl_opts(o), 'extract_flat': 'in_playlist'}
 
@@ -2398,6 +2423,8 @@ class App:
                         return self.gallery_preview(url, site, o)
                     try:
                         f = probe(url, headers)
+                        if f:  # (the name the download will get: fetch_file applies the same rule)
+                            f = (f[0], page_name(f[1], page_title, (headers or {}).get('Referer')), *f[2:])
                     except Exception:
                         if hit:  # a file link that fails is the real error; a page may still be yt-dlp's
                             raise
@@ -2627,7 +2654,8 @@ class App:
             self.enqueue(url, dict(self.opts(), gallery=True, count=self.p_gal['count'], headers=hdr))
             return self.url.set('')
         if self.p_file:
-            self.enqueue(url, dict(self.opts(), file=True, headers=self.link_headers.get(url)))
+            self.enqueue(url, dict(self.opts(), file=True, headers=self.link_headers.get(url),
+                                   page_title=self.link_titles.get(url, ''), file_name=self.p_file[1]))  # (as shown)
             return self.url.set('')
         o = {k: x.get() for k, x in self.pv.items()}
         o['headers'] = self.link_headers.get(url)
@@ -2809,6 +2837,7 @@ class App:
         if not f:
             raise RuntimeError(T('Link ini halaman web, bukan file.'))
         url, name, size, ranged, version = f
+        name = t.o.get('file_name') or page_name(name, t.o.get('page_title'), (headers or {}).get('Referer'))
         if not t.stem:  # first run; a resume keeps its name and part files (t.stem = the file; cancel cleans its parts)
             d = save_dir(t.o, category(name))
             os.makedirs(d, exist_ok=True)
@@ -3510,7 +3539,7 @@ def filetest():
         sent = {'Cookie': 'k=v', 'Referer': base, 'X-Evil': '1', 'User-Agent': 'a\r\nX-Injected: 1'}
         assert post('/add', {'url': base + '/', 'mode': 'download', 'headers': sent}) == (200, {'ok': True})
         assert post('/add', {'url': base + '/page', 'mode': 'download'}) == (200, {'ok': False})  # browser keeps it
-        assert post('/add', {'url': 'https://youtu.be/x', 'headers': 'junk'}) == (200, {'ok': True})
+        assert post('/add', {'url': 'https://youtu.be/x', 'headers': 'junk', 'title': 'My tab\ntitle'}) == (200, {'ok': True})
         assert all(map(is_youtube, ('https://youtu.be/x', 'https://www.youtube.com/watch?v=x', 'https://music.youtube.com/x')))
         no_login = gallery_error(['"Unauthorized logged out query."'])  # copied link: points to the extension
         refused = gallery_error(['HTTP redirect to home page (https://www.instagram.com/)'], {'headers': {'Cookie': 'a=b'}})
@@ -3524,8 +3553,18 @@ def filetest():
         assert post('/grab', {'links': [base + '/', 'javascript:x', 5, mag], 'page': base}) == (200, {'ok': True})
         assert post('/grab', {'links': 'x'}) == (200, {'ok': False})
         time.sleep(.3)  # (no extra 'show' from the closed keep-alive connections)
-        assert calls[1:] == [('take', (base + '/', {'Cookie': 'k=v', 'Referer': base})), ('open', ('https://youtu.be/x', {})),
-                             ('open', (mag, {})), ('grab', ([base + '/', mag], {}, base))], calls
+        assert calls[1:] == [('take', (base + '/', {'Cookie': 'k=v', 'Referer': base}, '')),
+                             ('open', ('https://youtu.be/x', {}, 'My tab title')), ('open', (mag, {}, '')),
+                             ('grab', ([base + '/', mag], {}, base))], calls
+        # CDN media with gibberish names get the page's name + time; names a person picked stay
+        ig = 'AQOXgk5RysvKpseAXDhGjqDfbf_5MvNRQcK7vjciT8C7D3WshuQ9jlytXey_a2SgD5TkS.mp4'
+        assert re.fullmatch(r'Stories • Instagram \d{4}-\d\d-\d\d \d\d\.\d\d\.\d\d\.mp4', page_name(ig, 'Stories • Instagram'))
+        assert page_name(ig, '', 'https://www.instagram.com/stories/x/').startswith('instagram.com 20')
+        assert page_name(ig) == ig  # (nothing better to call it)
+        for keep in ('blender-4.2.3-windows-x64.zip', 'SuperDownloaderSetup2024x64.exe', 'Tears_of_Steel_1080p.webm',
+                     'IMG_20240101_123456.jpg', 'VID-20231105-WA0001.mp4', 'report: Q3/2026?.pdf'):
+            assert page_name(keep, 'Some page') == keep, keep
+        assert looks_random('d41d8cd98f00b204e9800998ecf8427e') and looks_random('f81d4fae-7dec-11d0-a765-00a0c91e6bf6')
         door.close()
     finally:
         srv.shutdown()

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Donat Downloader",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "default_locale": "en",
   "description": "Sends browser downloads, playing media and videos to the Donat Downloader app.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuO4hcm/C4Cc6XIS7nisivk3UTyegmS7nNhRFm0OU7QpN0zHBgZPuUfoHHvtBV95OU43LtM6beFqBU/1zuoTZrTj9EWBKell23LYd25wjCNnuv+DN33Qqgdf6C+WSdJxkjcdeIhEMDzwabftD05cEIrl+BO5rnDsqSMS7xxvOSm/UKRVbKQdbNG/3aTbQk1BqgAIzzMeoURGI3n5lqZt5MHRiljbODxF5oxO2/VwJjncVmRaxSZjbrcs6CnQx0MTv4twSQajfr4YzQYtFAr4zhTatGqeS1gvZc6JcsbzVZcZ70TkbkKAQIjCyjzdUxTT4bCwQhIrgxtJUnktjnk6g4wIDAQAB",

@@ -24,8 +24,10 @@ async function headersFor(url, page) {  // what the browser itself sends: login 
   return h;
 }
 
-async function send(url, page, mode = 'open') {  // open = show it in Donat's link box; download = start right away
-  return post('add', {url, mode, headers: await headersFor(url, page)});
+// open = show it in Donat's link box; download = start right away. title: the tab's, names CDN files whose own
+// names are gibberish ('AQOXgk5Rysv….mp4' -> 'Stories • Instagram 2026-11-29 00.13.44.mp4')
+async function send(url, page, mode = 'open', title = '') {
+  return post('add', {url, mode, title, headers: await headersFor(url, page)});
 }
 
 // ---- downloads: taken over unless small (< 1 MB), Alt+clicked, turned off, or Donat can't fetch it itself ----
@@ -89,11 +91,11 @@ chrome.runtime.onInstalled.addListener(() => {
       {id: 'donat', title: chrome.i18n.getMessage('menu'), contexts: ['link', 'video', 'audio', 'image', 'page']});
   chrome.contextMenus.create({id: 'donat-grab', title: chrome.i18n.getMessage('grab'), contexts: ['page']});
 });
-chrome.contextMenus.onClicked.addListener((info, tab) => info.menuItemId === 'donat-grab' ? grab(tab) : menu(info));
+chrome.contextMenus.onClicked.addListener((info, tab) => info.menuItemId === 'donat-grab' ? grab(tab) : menu(info, tab));
 
-function menu(info) {  // a blob: video (YouTube & co.) -> its page, which yt-dlp understands
+function menu(info, tab) {  // a blob: video (YouTube & co.) -> its page, which yt-dlp understands
   const src = /^https?:/.test(info.srcUrl || '') ? info.srcUrl : null;
-  return send(info.linkUrl || src || info.frameUrl || info.pageUrl, info.pageUrl);
+  return send(info.linkUrl || src || info.frameUrl || info.pageUrl, info.pageUrl, 'open', tab && tab.title);
 }
 
 async function grab(tab) {  // every link on the page (as the page shows them now) -> Donat's link grabber
@@ -106,8 +108,8 @@ async function grab(tab) {  // every link on the page (as the page shows them no
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
   const page = sender.tab && sender.tab.url;
   if (m.alt) return void skip.set(m.alt, Date.now());
-  if (m.video) send(/^https?:/.test(m.video) ? m.video : m.frame, page || m.frame).then(reply);
-  else if (m.open) send(m.open, m.page).then(reply);
+  if (m.video) send(/^https?:/.test(m.video) ? m.video : m.frame, page || m.frame, 'open', sender.tab && sender.tab.title).then(reply);
+  else if (m.open) send(m.open, m.page, 'open', m.title).then(reply);
   else if (m.magnet) post('add', {url: m.magnet}).then(reply);
   else if (m.grab) chrome.tabs.get(m.grab).then(grab).then(reply);
   else if (m.media) media.then(all => reply(all[m.media] || []));
