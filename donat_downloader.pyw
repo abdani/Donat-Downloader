@@ -1133,6 +1133,7 @@ def torrent_tile(w, h):
 def tile_file():  # the torrent tile as a file, for history rows (they reference thumbnails by path)
     path = os.path.join(THUMBS, 'torrent-tile.png')
     if not os.path.exists(path):
+        os.makedirs(THUMBS, exist_ok=True)  # main() makes it, but the self-test (fresh profile) doesn't go through main
         torrent_tile(128, 72).save(path)
     return path
 
