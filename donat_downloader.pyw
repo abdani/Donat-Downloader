@@ -334,9 +334,10 @@ EN = {
     '{} link torrent dilewati: pasang dukungan torrent dulu (Pengaturan → Torrent).':
         '{} torrent link(s) skipped: install torrent support first (Settings → Torrents).',
     'Tutup': 'Close', 'Tidak ada gambar ditemukan.': 'No images found.',
-    'Situs ini butuh login: buka halamannya di Helium/Edge (sudah login), lalu klik kanan → '
-    '"Unduh dengan Donat Downloader". ': 'This site needs a login: open the page in Helium/Edge (signed in), then '
-    'right-click → "Download with Donat Downloader". ',
+    'Situs ini butuh login. Buka halamannya di browser yang sudah login, lalu klik ekstensi Donat → "Kirim halaman ini '
+    'ke Donat" (atau klik kanan → "Unduh dengan Donat Downloader"). Belum ada ekstensinya? Pengaturan → Ekstensi browser. ':
+    'This site needs a login. Open the page in your signed-in browser, then click the Donat extension → "Send this page '
+    'to Donat" (or right-click → "Download with Donat Downloader"). No extension yet? Settings → Browser extension. ',
     # errors
     'YouTube meminta login (anti-bot). Login YouTube di browser Anda lalu coba lagi, atau pilih sumbernya di Pengaturan → Umum → Login YouTube. ':
         'YouTube asks for a login (anti-bot). Sign in to YouTube in your browser and try again, or pick the source in Settings → General → YouTube login. ',
@@ -1225,8 +1226,9 @@ def fetch_torrent_file(url, headers=None):
 def gallery_error(errors):
     msg = errors[-1] if errors else T('Tidak ada gambar ditemukan.')
     if re.search(r'auth|login|cookie|not be found|private', msg, re.I):  # most sites hide profiles from logged-out visitors
-        msg = T('Situs ini butuh login: buka halamannya di Helium/Edge (sudah login), lalu klik kanan → '
-                '"Unduh dengan Donat Downloader". ') + msg
+        # a copied link carries no login; one sent by the extension carries the browser's cookies for that site
+        msg = T('Situs ini butuh login. Buka halamannya di browser yang sudah login, lalu klik ekstensi Donat → "Kirim halaman ini '
+                'ke Donat" (atau klik kanan → "Unduh dengan Donat Downloader"). Belum ada ekstensinya? Pengaturan → Ekstensi browser. ') + msg
     return msg
 
 
@@ -2406,7 +2408,9 @@ class App:
                 self.ui(self.fill_panel, url, info, fetch_thumb(info['id'], thumb_url(info)), jar)
             except Exception as e:  # thread boundary: show the failure instead of dying silently
                 msg = errmsg(e)
-                self.ui(lambda: self.loaded == url and self.p_title.configure(text=T('Gagal memuat: {}', msg[:200])))
+                self.ui(lambda: self.loaded == url and (  # (also replaces a gallery's "counting…" line)
+                    self.p_title.configure(text=T('Gagal memuat: {}', msg[:400])),
+                    self.p_sub.configure(text=urllib.parse.urlparse(url).hostname or url)))
         threading.Thread(target=work, daemon=True).start()
 
     def fill_panel(self, url, info, path, jar=()):
