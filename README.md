@@ -1,7 +1,7 @@
 <h1 align="center">Donat Downloader</h1>
 
 <p align="center">
-  A fast, modern downloader for video and music from YouTube and 1,700+ other sites.<br>
+  A fast, modern downloader for video, music, files, torrents and image galleries: YouTube and 1,700+ other sites.<br>
   Just Copy - Notif on tray card, pick a format, done.
 </p>
 
@@ -26,17 +26,24 @@
 | --- | --- |
 | **Copy → download** | Just copy a link (<kbd>Ctrl</kbd>+<kbd>C</kbd>). A notification pops up from the tray automatically. Click **Download with Donat Downloader**, pick a format, done. |
 | **1,700+ sites** | YouTube, TikTok, Instagram, X, SoundCloud, Bandcamp and more, via [yt-dlp](https://github.com/yt-dlp/yt-dlp). Playlists and channels go into their own folder. |
+| **Any file** | Direct links (zip, exe, iso, pdf…) through Donat's own multi-connection engine |
+| **Browser extension** | Chrome, Edge and other Chromium browsers: takes over browser downloads (1 MB and up), adds a **Download** button on videos, lists media playing on the page, right-click menu. <kbd>Alt</kbd>+click keeps a download in the browser. |
+| **Torrents** | Magnet links and `.torrent` files: pick the files, optional seeding. Uses the aria2 add-on (± 5 MB), installed from Settings. |
+| **Image galleries** | Profiles, albums and posts (Instagram, X, Pinterest, Reddit…) via [gallery-dl](https://github.com/mikf/gallery-dl) |
+| **Link grabber** | Collects every link on a page, then tick the ones you want |
+| **Scheduler** | Starts the queue at a set time, then sleeps or shuts down the PC when everything is done |
+| **Tidy folders** | Sorts files into Video, Music, Images, Documents, Programs and Archives. Can unpack `.zip`/`.tar.gz` (`.7z`/`.rar` with 7-Zip). |
 | **Video** | MP4, MKV or WebM, up to 2160p, with H.264, VP9 or AV1 |
 | **Audio** | MP3 (128–320 kbps), M4A, Opus, FLAC or WAV |
 | **Exact sizes** | The panel shows the real size of the file it will download |
 | **Clips** | Download only part of a video, e.g. `1:30` to `2:45` |
-| **Speed** | Parallel connections, simultaneous downloads, pause/resume, optional speed limit |
+| **Speed** | Parallel connections, simultaneous downloads, pause/resume, optional speed limit. The queue survives closing the app, a crash or a shutdown. |
 | **History** | Thumbnails and search. Right-click to open, show in folder, copy link, re-download or recycle the file. |
 | **Embedding** | Cover art, metadata, optional Indonesian/English subtitles |
 | **Tray** | Starts with Windows into the tray, shows progress there, accepts drag-and-dropped links |
 | **YouTube login** | Only when YouTube asks: reuses your browser login or a `cookies.txt` file |
 | **Look** | Light, dark or system theme, in English or Indonesian |
-| **Self-contained** | One ~33 MB exe with FFmpeg and QuickJS inside. yt-dlp updates itself, checksum-verified. |
+| **Self-contained** | One ~35 MB exe with FFmpeg, QuickJS, gallery-dl and the browser extension inside. yt-dlp updates itself, checksum-verified. |
 
 ## Screenshots
 
@@ -63,6 +70,14 @@
 3. Pick mode, resolution and format, then press **Download**.
 
 Files are saved to `Downloads\Donat Downloader` by default. You can change the folder in **Settings**.
+
+### Browser extension (optional)
+
+1. In Donat, open **Settings → Browser extension → Open extension folder**.
+2. In the browser, open `chrome://extensions` (Edge: `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and pick that folder.
+
+Donat has to be running. When it isn't, the browser simply downloads files itself as usual.
 
 On the first launch Windows SmartScreen may warn about an unknown publisher, because the exe isn't code-signed. Choose **More info → Run anyway**.
 
@@ -92,6 +107,8 @@ python -m venv .venv
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Download engine | Unlicense |
 | [FFmpeg](https://ffmpeg.org) | Merging, conversion, clips | LGPL 2.1+ (with LAME: LGPL, Opus: BSD) |
 | [QuickJS-ng](https://github.com/quickjs-ng/quickjs) | Solves YouTube's JavaScript challenges | MIT |
+| [gallery-dl](https://github.com/mikf/gallery-dl) | Image galleries and profiles | GPL-2.0 |
+| [aria2](https://github.com/aria2/aria2) | Torrents (optional add-on, fetched from its official release on request, sha256-pinned) | GPL-2.0+ |
 | [Sun Valley ttk](https://github.com/rdbende/Sun-Valley-ttk-theme) | Modern look for Tkinter | MIT |
 | [Pillow](https://python-pillow.org), [pystray](https://github.com/moses-palmer/pystray), [tkinterdnd2](https://github.com/Eliav2/tkinterdnd2) | Thumbnails, tray icon, drag & drop | MIT-CMU, LGPL-3.0, MIT |
 | [curl_cffi](https://github.com/lexiforest/curl_cffi) | Browser impersonation for sites that require it (e.g. TikTok, Dailymotion) | MIT |
