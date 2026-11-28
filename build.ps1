@@ -1,7 +1,8 @@
 # Builds "dist\Donat Downloader.exe": ONE standalone file, copy it anywhere - nothing else to install or download.
 # Inside: Python, yt-dlp (+curl_cffi for sites that need browser impersonation, e.g. TikTok/Dailymotion),
-# QuickJS (JS runtime for YouTube, ~1 MB) and a minimal static ffmpeg/ffprobe (build-ffmpeg.sh, ~16 MB raw).
+# gallery-dl (image galleries), QuickJS (JS runtime for YouTube, ~1 MB) and a minimal static ffmpeg/ffprobe (build-ffmpeg.sh, ~16 MB raw).
 # yt-dlp updates itself at runtime; ffmpeg/QuickJS change only with a new build.
+# Not inside: aria2c (torrents). The app fetches it on request (Settings > Torrent), pinned + sha256-checked.
 # Usage:  powershell -ExecutionPolicy Bypass -File build.ps1
 # Keep this file pure ASCII: Windows PowerShell 5.1 reads BOM-less .ps1 as ANSI and mangles other characters.
 $ErrorActionPreference = 'Stop'
@@ -53,12 +54,12 @@ Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
 # re-extracts every file on every launch), 3) build from the spec.
 & $py -m PyInstaller.utils.cliutils.makespec --windowed --onefile --name 'Donat Downloader' --icon "$PWD\build\donat.ico" `
     --splash "$PWD\build\splash.png" --specpath build `
-    --collect-data sv_ttk --collect-data yt_dlp_ejs --hidden-import pystray._win32 `
+    --collect-data sv_ttk --collect-data yt_dlp_ejs --hidden-import pystray._win32 --collect-submodules gallery_dl `
     --copy-metadata yt-dlp --copy-metadata yt-dlp-ejs `
     --exclude-module PIL._avif --exclude-module PIL.AvifImagePlugin --exclude-module PIL._imagingcms `
     --exclude-module PIL.ImageCms --exclude-module PIL._imagingmath --exclude-module PIL._imagingmorph `
     --exclude-module Cryptodome `
-    --add-data "$PWD\build\tools.zip;." `
+    --add-data "$PWD\build\tools.zip;." --add-data "$PWD\extension;extension" `
     donat_downloader.pyw | Out-Null
 & $py -c @'
 p = 'build/Donat Downloader.spec'

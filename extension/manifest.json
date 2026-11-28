@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Donat Downloader",
+  "version": "1.1.0",
+  "default_locale": "en",
+  "description": "Sends browser downloads, playing media and videos to the Donat Downloader app.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuO4hcm/C4Cc6XIS7nisivk3UTyegmS7nNhRFm0OU7QpN0zHBgZPuUfoHHvtBV95OU43LtM6beFqBU/1zuoTZrTj9EWBKell23LYd25wjCNnuv+DN33Qqgdf6C+WSdJxkjcdeIhEMDzwabftD05cEIrl+BO5rnDsqSMS7xxvOSm/UKRVbKQdbNG/3aTbQk1BqgAIzzMeoURGI3n5lqZt5MHRiljbODxF5oxO2/VwJjncVmRaxSZjbrcs6CnQx0MTv4twSQajfr4YzQYtFAr4zhTatGqeS1gvZc6JcsbzVZcZ70TkbkKAQIjCyjzdUxTT4bCwQhIrgxtJUnktjnk6g4wIDAQAB",
+  "permissions": ["downloads", "contextMenus", "cookies", "storage", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {"service_worker": "background.js"},
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png"}
+  },
+  "icons": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"},
+  "content_scripts": [{"matches": ["<all_urls>"], "js": ["video.js"], "all_frames": true, "run_at": "document_idle"}]
+}

@@ -1,0 +1,17 @@
+{
+  "menu": {"message": "Download with Donat Downloader"},
+  "button": {"message": "Download"},
+  "sent": {"message": "Sent to Donat ✓"},
+  "notRunning": {"message": "Donat is not running"},
+  "on": {"message": "Connected"},
+  "off": {"message": "Donat is not running"},
+  "capture": {"message": "Take over browser downloads (1 MB and up)"},
+  "sendPage": {"message": "Send this page to Donat"},
+  "grab": {"message": "Grab all links on this page (Donat)"},
+  "media": {"message": "Media on this page"},
+  "noMedia": {"message": "No video or audio detected yet. Play it, then open this again."},
+  "altHint": {"message": "Hold Alt while clicking a link to let the browser download it."},
+  "video": {"message": "VIDEO"},
+  "audio": {"message": "AUDIO"},
+  "stream": {"message": "STREAM"}
+}

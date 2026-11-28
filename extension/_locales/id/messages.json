@@ -1,0 +1,17 @@
+{
+  "menu": {"message": "Unduh dengan Donat Downloader"},
+  "button": {"message": "Unduh"},
+  "sent": {"message": "Terkirim ke Donat ✓"},
+  "notRunning": {"message": "Donat tidak berjalan"},
+  "on": {"message": "Terhubung"},
+  "off": {"message": "Donat tidak berjalan"},
+  "capture": {"message": "Ambil alih download browser (1 MB ke atas)"},
+  "sendPage": {"message": "Kirim halaman ini ke Donat"},
+  "grab": {"message": "Ambil semua link di halaman ini (Donat)"},
+  "media": {"message": "Media di halaman ini"},
+  "noMedia": {"message": "Belum ada video/audio terdeteksi. Putar dulu, lalu buka ini lagi."},
+  "altHint": {"message": "Tahan Alt saat klik link agar browser yang mengunduh."},
+  "video": {"message": "VIDEO"},
+  "audio": {"message": "AUDIO"},
+  "stream": {"message": "STREAM"}
+}

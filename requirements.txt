@@ -3,3 +3,4 @@ pystray
 pillow
 sv-ttk
 tkinterdnd2
+gallery-dl
