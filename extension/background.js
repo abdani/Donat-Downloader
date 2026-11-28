@@ -108,7 +108,8 @@ async function grab(tab) {  // every link on the page (as the page shows them no
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
   const page = sender.tab && sender.tab.url;
   if (m.alt) return void skip.set(m.alt, Date.now());
-  if (m.video) send(/^https?:/.test(m.video) ? m.video : m.frame, page || m.frame, 'open', sender.tab && sender.tab.title).then(reply);
+  // a blob: video (Instagram & co. stream it) -> its post if the button found one, else the page/frame it plays in
+  if (m.video) send(/^https?:/.test(m.video) ? m.video : m.post || m.frame, page || m.frame, 'open', sender.tab && sender.tab.title).then(reply);
   else if (m.open) send(m.open, m.page, 'open', m.title).then(reply);
   else if (m.magnet) post('add', {url: m.magnet}).then(reply);
   else if (m.grab) chrome.tabs.get(m.grab).then(grab).then(reply);
