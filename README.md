@@ -53,17 +53,47 @@
 
 ## Screenshots
 
-| Video, music, files, torrents and galleries in one queue | Copied a link? |
-| --- | --- |
-| ![Downloads: a video, an MP3, a zip, a torrent, an image gallery, a PDF and a scheduled exe](docs/images/downloads.png?v=2) | ![Clipboard card](docs/images/clipboard-card.png?v=2) |
+<p align="center">
+  <img src="docs/images/downloads.png?v=2" alt="Downloads: a video, an MP3, a zip, a torrent, an image gallery, a PDF and a scheduled exe" width="900"><br>
+  <b>One queue for everything</b><br>
+  A video, an MP3, a zip, a torrent, an Instagram gallery, a PDF and a program scheduled for 01:00, side by side. Paste a link at the top and choose the format right there.
+</p>
 
-| History, filtered by file type | Right-click menu |
-| --- | --- |
-| ![Dashboard with the file-type filter open](docs/images/categories.png) | ![Context menu](docs/images/context-menu.png?v=2) |
+<p align="center">
+  <img src="docs/images/clipboard-card.png?v=2" alt="Clipboard card" width="480"><br>
+  <b>Copied a link?</b><br>
+  A card pops up above the tray with the title and thumbnail. One click opens the format panel.
+</p>
 
-| Settings | Light theme |
-| --- | --- |
-| ![Settings](docs/images/settings.png?v=2) | ![Dashboard, light theme](docs/images/dashboard-light.png?v=2) |
+<p align="center">
+  <img src="docs/images/dashboard.png?v=2" alt="History with videos, music, archives, a torrent, a gallery, a PDF and a program" width="900"><br>
+  <b>History of every file type</b><br>
+  Every finished download with its thumbnail, format, size and date. Double-click to open it, or search by title or channel.
+</p>
+
+<p align="center">
+  <img src="docs/images/categories.png?v=2" alt="The history filtered by file type" width="900"><br>
+  <b>Filter by file type</b><br>
+  Show only videos, music, images, documents, programs, archives or torrents.
+</p>
+
+<p align="center">
+  <img src="docs/images/context-menu.png?v=2" alt="Right-click menu on the history" width="900"><br>
+  <b>Right-click menu</b><br>
+  Open the file, show it in its folder, copy the link, download it again in another format, or send it to the Recycle Bin.
+</p>
+
+<p align="center">
+  <img src="docs/images/settings.png?v=2" alt="Settings, General tab" width="900"><br>
+  <b>Settings</b><br>
+  Connections, simultaneous downloads, speed limit, YouTube login, theme and language. More tabs for formats, updates, the browser extension, files and torrents.
+</p>
+
+<p align="center">
+  <img src="docs/images/dashboard-light.png?v=2" alt="Dashboard in the light theme" width="900"><br>
+  <b>Light theme</b><br>
+  Follows Windows, or pick light or dark yourself.
+</p>
 
 ## Usage
 

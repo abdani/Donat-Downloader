@@ -69,9 +69,11 @@
   .card-shot { display: block; width: 100%; max-width: 480px; height: auto; margin: 28px auto 0; border-radius: 10px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .grid div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .gallery { display: grid; gap: 56px; max-width: 980px; margin: 0 auto; }
   figure { margin: 0; }
-  figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 8px; }
+  figcaption { text-align: center; margin-top: 16px; }
+  figcaption b { display: block; font-size: 1.15rem; margin-bottom: 4px; }
+  figcaption span { color: var(--muted); font-size: .95rem; }
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   details p { color: var(--muted); margin: 10px 0 0; }
@@ -132,12 +134,12 @@
   <h2>Screenshots</h2>
   <p class="sub">The real app, shown with Blender Studio open movies.</p>
   <div class="gallery">
-    <figure><img class="shot" src="images/downloads.png?v=2" width="1242" height="752" alt="Downloads: a video, an MP3, a zip, a torrent, an image gallery, a PDF and a scheduled exe" loading="lazy"><figcaption>Video, music, files, torrents and galleries in one queue</figcaption></figure>
-    <figure><img class="shot" src="images/dashboard.png?v=2" width="1242" height="752" alt="History with videos, music, archives, a torrent, a gallery, a PDF and a program" loading="lazy"><figcaption>History of every file type</figcaption></figure>
-    <figure><img class="shot" src="images/categories.png?v=2" width="1242" height="752" alt="The history filtered by file type" loading="lazy"><figcaption>Filter by file type</figcaption></figure>
-    <figure><img class="shot" src="images/context-menu.png?v=2" width="1242" height="752" alt="Right-click menu on the history" loading="lazy"><figcaption>Right-click menu</figcaption></figure>
-    <figure><img class="shot" src="images/settings.png?v=2" width="1242" height="752" alt="Settings, General tab" loading="lazy"><figcaption>Settings</figcaption></figure>
-    <figure><img class="shot" src="images/dashboard-light.png?v=2" width="1242" height="752" alt="Dashboard in the light theme" loading="lazy"><figcaption>Light theme</figcaption></figure>
+    <figure><img class="shot" src="images/downloads.png?v=2" width="1242" height="752" alt="Downloads: a video, an MP3, a zip, a torrent, an image gallery, a PDF and a scheduled exe" loading="lazy"><figcaption><b>One queue for everything</b><span>A video, an MP3, a zip, a torrent, an Instagram gallery, a PDF and a program scheduled for 01:00, side by side. Paste a link at the top and choose the format right there.</span></figcaption></figure>
+    <figure><img class="shot" src="images/dashboard.png?v=2" width="1242" height="752" alt="History with videos, music, archives, a torrent, a gallery, a PDF and a program" loading="lazy"><figcaption><b>History of every file type</b><span>Every finished download with its thumbnail, format, size and date. Double-click to open it, or search by title or channel.</span></figcaption></figure>
+    <figure><img class="shot" src="images/categories.png?v=2" width="1242" height="752" alt="The history filtered by file type" loading="lazy"><figcaption><b>Filter by file type</b><span>Show only videos, music, images, documents, programs, archives or torrents.</span></figcaption></figure>
+    <figure><img class="shot" src="images/context-menu.png?v=2" width="1242" height="752" alt="Right-click menu on the history" loading="lazy"><figcaption><b>Right-click menu</b><span>Open the file, show it in its folder, copy the link, download it again in another format, or send it to the Recycle Bin.</span></figcaption></figure>
+    <figure><img class="shot" src="images/settings.png?v=2" width="1242" height="752" alt="Settings, General tab" loading="lazy"><figcaption><b>Settings</b><span>Connections, simultaneous downloads, speed limit, YouTube login, theme and language. More tabs for formats, updates, the browser extension, files and torrents.</span></figcaption></figure>
+    <figure><img class="shot" src="images/dashboard-light.png?v=2" width="1242" height="752" alt="Dashboard in the light theme" loading="lazy"><figcaption><b>Light theme</b><span>Follows Windows, or pick light or dark yourself.</span></figcaption></figure>
   </div>
 </section>
 
