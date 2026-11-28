@@ -338,6 +338,8 @@ EN = {
     'ke Donat" (atau klik kanan → "Unduh dengan Donat Downloader"). Belum ada ekstensinya? Pengaturan → Ekstensi browser. ':
     'This site needs a login. Open the page in your signed-in browser, then click the Donat extension → "Send this page '
     'to Donat" (or right-click → "Download with Donat Downloader"). No extension yet? Settings → Browser extension. ',
+    'Situs menolak login dari browser Anda (sesi habis?). Login ulang di browser itu, lalu kirim halamannya lagi. ':
+    'The site refused the login from your browser (session expired?). Sign in again there, then send the page again. ',
     # errors
     'YouTube meminta login (anti-bot). Login YouTube di browser Anda lalu coba lagi, atau pilih sumbernya di Pengaturan → Umum → Login YouTube. ':
         'YouTube asks for a login (anti-bot). Sign in to YouTube in your browser and try again, or pick the source in Settings → General → YouTube login. ',
@@ -424,6 +426,13 @@ def warm_sites():  # first suitable() pass compiles ~1750 URL patterns (~0.9 s):
         if i % 4 == 3:  # regex compiling holds the GIL: pause often so the UI never stutters (~5 s total, UI unaffected)
             time.sleep(.01)
     SITES[:] = sites
+
+
+def is_youtube(url):
+    """YouTube links keep the app's own login handling (Settings, Auto grabs it only when YouTube asks). Every other site
+    sent by the extension uses the browser's cookies: an Instagram story/highlight, a private profile or an X post
+    exists only for the signed-in browser (those cookies used to be dropped for all video sites)."""
+    return re.search(r'(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$', urllib.parse.urlparse(url).hostname or '') is not None
 
 
 def site_of(text):
@@ -1223,12 +1232,16 @@ def fetch_torrent_file(url, headers=None):
     return r.content
 
 
-def gallery_error(errors):
+def gallery_error(errors, o=None):
     msg = errors[-1] if errors else T('Tidak ada gambar ditemukan.')
-    if re.search(r'auth|login|cookie|not be found|private', msg, re.I):  # most sites hide profiles from logged-out visitors
-        # a copied link carries no login; one sent by the extension carries the browser's cookies for that site
-        msg = T('Situs ini butuh login. Buka halamannya di browser yang sudah login, lalu klik ekstensi Donat → "Kirim halaman ini '
-                'ke Donat" (atau klik kanan → "Unduh dengan Donat Downloader"). Belum ada ekstensinya? Pengaturan → Ekstensi browser. ') + msg
+    # most sites hide profiles/stories from logged-out visitors (Instagram: a redirect to its home or login page)
+    if re.search(r'auth|login|cookie|not be found|private|redirect to home', msg, re.I):
+        if ((o or {}).get('headers') or {}).get('Cookie'):  # the extension sent the browser's login: the site refused it
+            msg = T('Situs menolak login dari browser Anda (sesi habis?). Login ulang di browser itu, lalu kirim halamannya '
+                    'lagi. ') + msg
+        else:  # a copied link carries no login; one sent by the extension carries the browser's cookies for that site
+            msg = T('Situs ini butuh login. Buka halamannya di browser yang sudah login, lalu klik ekstensi Donat → "Kirim halaman ini '
+                    'ke Donat" (atau klik kanan → "Unduh dengan Donat Downloader"). Belum ada ekstensinya? Pengaturan → Ekstensi browser. ') + msg
     return msg
 
 
@@ -1568,8 +1581,7 @@ class App:
         self.enqueue(url, dict(self.opts(), file=True, headers=headers))
 
     def open_link(self, url, headers):  # from the extension: like a copied link -> link box + its panel
-        hit = site_of(url)  # video sites keep the app's own login handling; files and plain pages get the browser's
-        self.link_headers[url] = headers if not hit or hit[1] == 'file' else None
+        self.link_headers[url] = None if is_youtube(url) else headers
         self.prefill(url)
 
     def notify(self, msg):
@@ -2577,7 +2589,7 @@ class App:
                 raise StopGallery
         job, errors = gallery_job(url, o, o.get('headers'), on_url)
         if not n[0]:
-            raise RuntimeError(gallery_error(errors))
+            raise RuntimeError(gallery_error(errors, o))
         thumb = first[0] and re.search(r'\.(jpe?g|png|webp)(\?|$)', first[0], re.I) and \
             fetch_thumb('g_' + hashlib.sha1(first[0].encode()).hexdigest()[:16], first[0])
         self.ui(self.fill_gallery, url, site, n[0], gallery_dir(job, o), thumb, True)
@@ -2959,7 +2971,7 @@ class App:
         if t.cancel or t.pause:
             raise Stopped
         if not files:
-            raise RuntimeError(gallery_error(errors))
+            raise RuntimeError(gallery_error(errors, o))
         where = os.path.commonpath(files) if len(files) > 1 else os.path.dirname(files[0])
         thumb = None
         with contextlib.suppress(Exception):  # history thumbnail: a small copy of the first picture
@@ -3277,7 +3289,7 @@ class App:
                 if url.startswith('magnet:') and not os.path.exists(ARIA2):  # (a .torrent link can still be a plain file)
                     skipped += 1
                 elif kind == 'Torrent' or kind not in CATS and kind not in ('Lainnya', 'Halaman'):  # magnet / video site
-                    self.link_headers[url] = None
+                    self.link_headers[url] = None if is_youtube(url) else hdr  # (hdr: only for the page's own site)
                     self.quick(url)
                 else:  # a file (or a page someone ticked: the engine says if it isn't a file)
                     self.enqueue(url, dict(self.opts(), file=True, headers=hdr))
@@ -3498,6 +3510,13 @@ def filetest():
         assert post('/add', {'url': base + '/', 'mode': 'download', 'headers': sent}) == (200, {'ok': True})
         assert post('/add', {'url': base + '/page', 'mode': 'download'}) == (200, {'ok': False})  # browser keeps it
         assert post('/add', {'url': 'https://youtu.be/x', 'headers': 'junk'}) == (200, {'ok': True})
+        assert all(map(is_youtube, ('https://youtu.be/x', 'https://www.youtube.com/watch?v=x', 'https://music.youtube.com/x')))
+        no_login = gallery_error(['"Unauthorized logged out query."'])  # copied link: points to the extension
+        refused = gallery_error(['HTTP redirect to home page (https://www.instagram.com/)'], {'headers': {'Cookie': 'a=b'}})
+        assert 'extension' in no_login.lower() + T('ekstensi') and no_login.endswith('query."') and \
+            refused != no_login and refused.endswith('instagram.com/)') and 'Donat →' not in refused, (no_login, refused)
+        assert not any(map(is_youtube, ('https://www.instagram.com/stories/highlights/1/', 'https://x.com/a/status/1',
+                                        'https://notyoutube.com/x', 'https://youtube.com.evil.example/x')))
         mag = 'magnet:?xt=urn:btih:7acf8fb590b2060dd9c3146ef770169d593433b0'
         assert post('/add', {'url': mag, 'mode': 'download'}) == (200, {'ok': True})  # a magnet always opens the panel
         assert post('/add', {'url': 'magnet:?dn=x'}) == (200, {'ok': False})
