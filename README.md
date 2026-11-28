@@ -1,11 +1,17 @@
 <h1 align="center">Donat Downloader</h1>
 
 <p align="center">
-  A fast, modern downloader for video, music, files, torrents and image galleries: YouTube and 1,700+ other sites.<br>
-  Just Copy - Notif on tray card, pick a format, done.
+  <b>One app for everything you download:</b> video, music, files, torrents and image galleries<br>
+  from YouTube and 1,700+ other sites. Just Copy - Notif on tray card, pick a format, done.
 </p>
 
 <p align="center">
+  🎬 <b>Video</b> MP4 · MKV · WebM up to 4K (H.264, VP9, AV1) &nbsp;·&nbsp; 🎵 <b>Audio</b> MP3 · FLAC · M4A · Opus · WAV<br>
+  ✨ <b>New in v1.1:</b> browser extension · torrents · image galleries · any file · link grabber · scheduler
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/abdani/Donat-Downloader?style=for-the-badge&label=Release&color=F472B6"></a>
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white">
   <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white">
   <img alt="Powered by yt-dlp" src="https://img.shields.io/badge/yt--dlp-1%2C700%2B%20sites-F472B6?style=for-the-badge">
@@ -18,7 +24,7 @@
   single exe, nothing else to install
 </p>
 
-![Donat Downloader: dashboard, downloads and the tray card after copying a link](docs/images/hero.png?v=1)
+![Donat Downloader: dashboard, downloads and the tray card after copying a link](docs/images/hero.png?v=2)
 
 ## Features
 

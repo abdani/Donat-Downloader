@@ -77,9 +77,10 @@ def hero():
     x0 = (W - (logo.width + 26 + tw)) // 2
     c.alpha_composite(logo, (round(x0), 62))
     d.text((x0 + logo.width + 26, 62 + logo.height // 2), name, font=title, fill=(255, 255, 255), anchor="lm")
-    d.text((W // 2, 214), "Copy a link. Pick a format. Done. Video and music from YouTube and 1,700+ sites.",
+    d.text((W // 2, 214), "One app for everything you download: video, music, files, torrents and galleries.",
            font=tag, fill=(222, 214, 232), anchor="mm")
-    chips(c, ["Copy → tray card → download", "Up to 4K · MP3 320 kbps", "Clips & playlists", "One exe, nothing to install"], 254)
+    chips(c, ["Copy → tray card → download", "Up to 4K · MP3 · FLAC", "Torrents & galleries", "Browser extension",
+              "One exe, nothing to install"], 254)
     place(c, shot("downloads.png", 0.8), W - round(1122 * 0.8) - 60, 340, opacity=150)
     place(c, shot("dashboard.png", 0.94), 60, 430, blur=34, drop=26, opacity=200)
     card = shot("clipboard-card.png", 1.0, crop=(20, 20, 461, 206), r=9)
@@ -100,8 +101,8 @@ def social():
     title = font("segoeuib.ttf", 72)
     d.text((72, 322), "Donat", font=title, fill=(255, 255, 255))
     d.text((72, 398), "Downloader", font=title, fill=(255, 255, 255))
-    d.text((75, 497), "YouTube & 1,700+ sites", font=font("segoeuil.ttf", 27), fill=(222, 214, 232))
-    d.text((75, 535), "single exe  ·  free  ·  open source", font=font("segoeuil.ttf", 21), fill=(160, 150, 175))
+    d.text((75, 497), "Video · music · files · torrents", font=font("segoeuil.ttf", 27), fill=(222, 214, 232))
+    d.text((75, 535), "YouTube & 1,700+ sites  ·  free  ·  open source", font=font("segoeuil.ttf", 21), fill=(160, 150, 175))
     place(c, shot("downloads.png", 0.5, r=8), W - 561 - 14, 64, blur=22, drop=14, opacity=170)
     place(c, shot("dashboard.png", 0.5, r=8), 618, 262, blur=24, drop=16, opacity=200)
     out = os.path.join(IMG, "social-preview.png")

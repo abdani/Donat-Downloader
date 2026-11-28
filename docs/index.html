@@ -12,7 +12,7 @@
 <meta property="og:title" content="Donat Downloader – free video & music downloader">
 <meta property="og:description" content="Video, music, files, torrents and galleries from YouTube and 1,700+ sites. Copy a link, pick a format, done. One small exe.">
 <meta property="og:url" content="https://abdani.github.io/Donat-Downloader/">
-<meta property="og:image" content="https://abdani.github.io/Donat-Downloader/images/social-preview.png?v=2">
+<meta property="og:image" content="https://abdani.github.io/Donat-Downloader/images/social-preview.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication",
@@ -20,7 +20,7 @@
  "description": "Free Windows downloader for video, music, files, torrents and image galleries from YouTube and 1,700+ sites.",
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
  "downloadUrl": "https://github.com/abdani/Donat-Downloader/releases/latest/download/Donat-Downloader.exe",
- "image": "https://abdani.github.io/Donat-Downloader/images/social-preview.png?v=2",
+ "image": "https://abdani.github.io/Donat-Downloader/images/social-preview.png?v=3",
  "screenshot": "https://abdani.github.io/Donat-Downloader/images/dashboard.png",
  "author": {"@type": "Person", "name": "Dani Abdani", "url": "https://github.com/abdani"},
  "license": "https://opensource.org/licenses/MIT"}
@@ -48,6 +48,11 @@
          border: 1px solid var(--line); color: var(--text); background: var(--surface); }
   .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   .note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+  .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--pink);
+          color: var(--text); font-size: .9rem; text-decoration: none; margin-bottom: 4px; }
+  .pill b { color: var(--pink); }
+  .formats { color: var(--muted); margin: -12px auto 26px; }
+  .formats b { color: var(--text); }
   .shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line);
           box-shadow: 0 24px 60px rgba(0,0,0,.35); }
   .hero { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 40px 100px rgba(0,0,0,.45); }
@@ -77,8 +82,10 @@
 <header class="wrap">
   <img class="logo" src="images/donut.png" alt="">
   <h1>Donat Downloader</h1>
-  <p class="lead">A fast, modern downloader for video, music, files, torrents and image galleries: YouTube and 1,700+ other sites.
-    Copy a link, pick a format, done.</p>
+  <a class="pill" href="https://github.com/abdani/Donat-Downloader/releases/latest"><b>New in v1.1</b> · browser extension, torrents, image galleries, any file</a>
+  <p class="lead"><b>One app for everything you download:</b> video, music, files, torrents and image galleries from
+    YouTube and 1,700+ other sites. Copy a link, pick a format, done.</p>
+  <p class="formats"><b>Video</b> MP4 · MKV · WebM up to 4K &nbsp;·&nbsp; <b>Audio</b> MP3 · FLAC · M4A · Opus · WAV</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/abdani/Donat-Downloader/releases/latest/download/Donat-Downloader.exe">Download for Windows</a>
     <a class="btn" href="https://github.com/abdani/Donat-Downloader">View on GitHub</a>
@@ -86,7 +93,7 @@
   <p class="note">Free and open source · one ~35 MB exe · Windows 10 / 11, 64-bit</p>
 </header>
 
-<div class="wrap"><img class="hero" src="images/hero.png?v=1" width="1600" height="1200"
+<div class="wrap"><img class="hero" src="images/hero.png?v=2" width="1600" height="1200"
   alt="Donat Downloader: dashboard, downloads and the tray card after copying a link"></div>
 
 <section class="wrap">
