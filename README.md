@@ -106,6 +106,11 @@ Files are saved to `Downloads\Donat Downloader` by default. You can change the f
 
 ### Browser extension (optional)
 
+<p align="center">
+  <img src="docs/images/extension.png" alt="The extension: a Download button on a video and its popup listing the media on the page" width="900"><br>
+  A <b>Download</b> button on every video, the media playing on the page in one list, and browser downloads taken over. Links sent from the browser bring its login along (Instagram stories, private posts).
+</p>
+
 1. In Donat, open **Settings → Browser extension → Open extension folder**.
 2. In the browser, open `chrome://extensions` (Edge: `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and pick that folder.
@@ -125,6 +130,7 @@ python -m venv .venv
 .\.venv\Scripts\python donat_downloader.pyw --test   # self-test
 .\build.ps1                                          # -> dist\Donat Downloader.exe
 .\.venv\Scripts\python -I tools\screenshots.py       # app screenshots with demo data -> docs\images
+.\.venv\Scripts\python -I tools\extension_shots.py   # extension screenshots (Edge, throwaway profile)
 .\.venv\Scripts\python -I tools\hero.py              # README/homepage banner -> docs\images\hero.png
 ```
 

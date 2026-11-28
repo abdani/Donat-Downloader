@@ -112,6 +112,26 @@ def social():
     print(out, c.size, os.path.getsize(out) // 1024, "KB")
 
 
+def extension():
+    """1600x900: the browser extension (tools/extension_shots.py): its Download button on a video + its popup."""
+    W, H = 1600, 900
+    c = gradient(W, H)
+    d = ImageDraw.Draw(c)
+    d.text((W // 2, 70), "Browser extension", font=font("segoeuib.ttf", 52), fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, 128), "Chrome, Edge, Helium and other Chromium browsers. Your browser's login comes along.",
+           font=font("segoeuil.ttf", 25), fill=(222, 214, 232), anchor="mm")
+    chips(c, ["Download button on videos", "Media playing on the page", "Takes over browser downloads",
+              "Right-click → Donat"], 168, size=16)
+    video = shot("extension-button.png", 0.78, crop=(20, 20, 1187, 677))  # (the page's margin cut off)
+    place(c, video, 70, 262, blur=30, drop=22, opacity=190)
+    popup = shot("extension-popup.png", 0.74, r=12)
+    place(c, popup, W - popup.width - 80, 236, blur=30, drop=22, opacity=210)
+    out = os.path.join(IMG, "extension.png")
+    c.convert("RGB").save(out, optimize=True)
+    print(out, c.size, os.path.getsize(out) // 1024, "KB")
+
+
 if __name__ == "__main__":
     hero()
     social()
+    extension()
