@@ -1582,6 +1582,7 @@ class App:
 
     def open_link(self, url, headers):  # from the extension: like a copied link -> link box + its panel
         self.link_headers[url] = None if is_youtube(url) else headers
+        self.loaded = None  # the same link again (e.g. it failed when copied, without a login): load it anew, now signed in
         self.prefill(url)
 
     def notify(self, msg):
