@@ -50,10 +50,13 @@ Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
 # Left out: PIL AVIF (7.5 MB) and colour/maths/morph modules (thumbnails are only JPEG/WebP/PNG), and Cryptodome:
 # yt-dlp has a pure-Python AES fallback, and its 42 .pyd files cost ~1 s per start (onefile re-extracts them on
 # every launch and Windows Defender scans each fresh binary).
+# --runtime-tmpdir: the exe unpacks into LOCALAPPDATA, not %TEMP%. Windows' temp cleanup (Storage Sense/Disk Cleanup)
+# deleted the files a long-running tray app still needs (certifi cacert.pem -> curl error 77, tk.tcl, ...).
 # 1) spec from the options, 2) drop Tcl's time-zone/locale data (735 files the app never uses; a onefile exe
 # re-extracts every file on every launch), 3) build from the spec.
 & $py -m PyInstaller.utils.cliutils.makespec --windowed --onefile --name 'Donat Downloader' --icon "$PWD\build\donat.ico" `
     --splash "$PWD\build\splash.png" --specpath build `
+    --runtime-tmpdir '%LOCALAPPDATA%\DonatDownloader\runtime' `
     --collect-data sv_ttk --collect-data yt_dlp_ejs --hidden-import pystray._win32 --collect-submodules gallery_dl `
     --copy-metadata yt-dlp --copy-metadata yt-dlp-ejs `
     --exclude-module PIL._avif --exclude-module PIL.AvifImagePlugin --exclude-module PIL._imagingcms `
